@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 4 · Variável aleatória · Probabilidade e Estatística</title>
+<meta name="description" content="Uma função que dá um número a cada resultado do experimento: distribuição de probabilidade, função de distribuição acumulada, esperança e variância, e as propriedades que simplificam as contas.">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-aula="a4" id="topo">
+<a class="pula" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+  <a class="marca" href="index.html">Prob&amp;Est</a>
+  <nav aria-label="Bimestres"><a href="index.html#bim1" aria-current="page">1º bimestre</a><a href="index.html#bim2">2º bimestre</a></nav>
+  <a class="btn" href="#exercicios">Ir aos exercícios</a>
+</header>
+<div class="masthead"><div><img src="assets/img/dado-gandhara.jpg" alt="Dado de jogo antigo, da região de Gandhara" class="deriva"></div><div class="bloco"></div><div><img src="assets/img/gauss.jpg" alt="Retrato de Carl Friedrich Gauss"></div><div class="curva-bloco" aria-hidden="true"><svg viewBox="0 0 200 100" preserveAspectRatio="none"><path d="M0 100 C 60 100 70 8 100 8 C 130 8 140 100 200 100 Z" fill="#e6dbc7"/></svg></div></div>
+<div class="titulo-aula">
+  <h1>Variável aleatória</h1>
+  <p class="meta">Aula 4 · 10 de setembro de 2026</p>
+  <p class="standfirst">Uma função que dá um número a cada resultado do experimento: distribuição de probabilidade, função de distribuição acumulada, esperança e variância, e as propriedades que simplificam as contas.</p>
+</div>
+<main id="conteudo">
+<div class="aula">
+  <aside class="sumario" aria-label="Sumário da aula"><details><summary><h2>Nesta aula</h2></summary><ol>
+<li><a href="#va">O que é uma variável aleatória</a></li>
+<li><a href="#fda">Função de distribuição acumulada</a></li>
+<li><a href="#esperanca">Esperança e variância</a></li>
+<li><a href="#exercicios">Exercícios</a></li>
+  </ol></details></aside>
+  <article class="texto">
+<section id="va">
+<h2>O que é uma variável aleatória</h2>
+<p>Uma <strong>variável aleatória</strong> (v.a.) $X$ associa um número real a cada resultado de $\Omega$. Em duas moedas, $X$ = número de caras: $X(cc)=2$, $X(ck)=X(kc)=1$, $X(kk)=0$. Letras maiúsculas para a v.a.; minúsculas para os valores.</p>
+<p><strong>Discreta</strong>: valores num conjunto finito ou enumerável (número de filhos). <strong>Contínua</strong>: valores num intervalo (tempo de vida de uma lâmpada).</p>
+<h3>Distribuição de probabilidade (discreta)</h3>
+<div class="formula">$$p(x_i)=P(X=x_i)\ge 0 \qquad \sum p(x_i)=1$$<p>Uma tabela só é distribuição de probabilidade se as duas condições valem.</p></div>
+<div class="exemplo"><strong>Exemplo do slide</strong>$P(X=x)=ck$ para $k=1,\dots,5$: $c(1+2+3+4+5)=1$, logo $c=1/15$.</div>
+<p>Para v.a. contínua, a probabilidade é a área sob a densidade $f(x)$ e $P(X=x)=0$; por isso tanto faz usar $\lt $ ou $\le$.</p>
+<p class="praticar"><a class="btn" href="#praticar-distribuicao">Praticar</a></p>
+</section>
+
+<section id="fda">
+<h2>Função de distribuição acumulada</h2>
+<div class="formula">$$F(x)=P(X\le x) \qquad P(a\lt X\le b)=F(b)-F(a)$$<p>$F$ vai de 0 a 1 e nunca diminui. Numa v.a. discreta, $F$ é uma escada: cada salto, no valor $x_i$, tem altura $p(x_i)$.</p></div>
+<p>Cuidado com desigualdades estritas: $P(X\lt 12)$ é o valor de $F$ <strong>antes</strong> do salto em 12, e $P(X\le12)=F(12)$, depois dele. Para $P(12\le X\le20)$, use $F(20)-P(X\lt 12)$.</p>
+<p class="praticar"><a class="btn" href="#praticar-distribuicao">Praticar</a></p>
+</section>
+
+<section id="esperanca">
+<h2>Esperança e variância</h2>
+<div class="formula">$$E(X)=\sum x_i\,p(x_i) \qquad V(X)=E(X^2)-[E(X)]^2 \qquad DP(X)=\sqrt{V(X)}$$</div>
+<div class="exemplo"><strong>Exemplo do slide</strong>Investidor: lucros de 2.500, 1.500, 500 e prejuízo de 500, com probabilidades 0,22; 0,36; 0,28 e 0,14. $E=550+540+140-70=1.160$.</div>
+<h3>Propriedades</h3>
+<ul>
+<li>$E(a+X)=a+E(X)$, $E(aX)=a\,E(X)$, $E(a)=a$; $E(X_1+\dots+X_n)=\sum E(X_i)$.</li>
+<li>$V(X+a)=V(X)$, $V(aX)=a^2V(X)$, $V(a)=0$; para independentes, $V(\sum X_i)=\sum V(X_i)$.</li>
+<li>Para uma função qualquer: $E[g(X)]=\sum g(x_i)\,p(x_i)$. Em geral, $E[g(X)]\ne g(E[X])$.</li>
+</ul>
+<p class="praticar"><a class="btn" href="#praticar-esperanca">Praticar</a></p>
+</section>
+  </article>
+</div>
+<section class="exercicios" id="exercicios" aria-labelledby="ex-tit">
+  <div class="ex-faixa"><h2 id="ex-tit">Exercícios</h2>
+  <p>Escolha as fórmulas, ligue cada dado à sua variável e veja a conta montada com as suas escolhas. Só depois de marcar a alternativa você descobre se acertou. V1 é a questão da lista; V2 e V3 trocam os dados.</p></div>
+<section class="pratica" id="praticar-distribuicao" data-secao="distribuicao">
+  <h3>Distribuição de probabilidade e FDA</h3>
+  <p class="sub">Lista de Variável Aleatória · <span data-conta>0</span> questões, cada uma em três versões.</p>
+  <div class="pratica-lista"></div>
+</section>
+<section class="pratica" id="praticar-esperanca" data-secao="esperanca">
+  <h3>Esperança e variância</h3>
+  <p class="sub">Lista de Variável Aleatória e exemplos do slide · <span data-conta>0</span> questões, cada uma em três versões.</p>
+  <div class="pratica-lista"></div>
+</section>
+</section>
+</main>
+<footer class="rodape">
+  <div class="topo"><div>Probabilidade e Estatística · UFMT, Sistemas de Informação, 2º semestre de 2026. Professor Fernando H. A. Moraes Neto. Site de estudo feito a partir dos slides e das listas dele.</div><a href="#topo">Voltar ao topo</a></div>
+  <div></div>
+  <p class="grande"><small>Avaliação Escrita II</small>2 de dezembro</p>
+  <div class="meta"><span><a href="index.html">Início</a> · <a href="index.html#bim1">1º bimestre</a> · <a href="index.html#bim2">2º bimestre</a></span><span>Progresso salvo neste navegador</span><span>Cuiabá, 2026</span></div>
+  <p class="creditos">Imagens: “Tabuleiros de Galton (antes e depois)”, Exhibit made by Estes Objethos Atelier, photo by Rodrigo Tetsuo Argenton, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Tabuleiros_de_Galton_(antes_e_depois).jpg">Wikimedia Commons</a>; “Portrait of Carl Friedrich Gauß (1777-1855)”, Christian Albrecht Jensen, public domain, <a href="https://commons.wikimedia.org/wiki/File:Carl_Friedrich_Gauss_1840_by_Jensen.jpg">Wikimedia Commons</a>; “William Sealy Gosset Chemist &amp; Statistician 1876 - 1937 Chief Brewer Student &#x27;t&#x27; test”, Spudgun67, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/w/index.php?curid=74827112">Wikimedia Commons</a>; “Geographical and Statistic table of the Dept. Hautes-Alpes BWB 763”, AnonymousUnknown author, CC BY 4.0, <a href="https://commons.wikimedia.org/w/index.php?curid=98694327">Wikimedia Commons</a>; “Gaming Die”, Pakistan (ancient region of Gandhara) or Afghanistan maker, public domain (CC0), <a href="https://www.metmuseum.org/art/collection/search/38716">The Metropolitan Museum of Art</a>; “St. James Gate Brewery, Dublin, Eire”, Jolaus, CC0, <a href="https://commons.wikimedia.org/w/index.php?curid=155881060">Wikimedia Commons</a>. Fonte Switzer (Indian Type Foundry, licença ITF FFL). Fórmulas com KaTeX (MIT).</p>
+</footer>
+<script src="assets/katex/katex.min.js"></script><script src="assets/katex/auto-render.min.js"></script><script src="js/tabelas.js"></script><script src="js/formulas.js"></script><script src="js/motor.js"></script><script src="js/tipos.js"></script><script src="data/a4.js"></script><script src="js/ui.js"></script><script src="js/site.js"></script>
+</body>
+</html>

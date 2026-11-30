@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 1 · Método, dados e tabelas · Probabilidade e Estatística</title>
+<meta name="description" content="O que é Estatística, as fases de um estudo, população e amostra, tipos de variável e como organizar os dados em tabelas de frequência e gráficos.">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-aula="a1" id="topo">
+<a class="pula" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+  <a class="marca" href="index.html">Prob&amp;Est</a>
+  <nav aria-label="Bimestres"><a href="index.html#bim1" aria-current="page">1º bimestre</a><a href="index.html#bim2">2º bimestre</a></nav>
+  <a class="btn" href="#exercicios">Ir aos exercícios</a>
+</header>
+<div class="masthead"><div><img src="assets/img/tabela-estatistica-1830.jpg" alt="Folha impressa de 1830 com mapa e tabelas estatísticas de um departamento francês" class="deriva"></div><div class="bloco"></div><div><img src="assets/img/dado-gandhara.jpg" alt="Dado de jogo antigo, da região de Gandhara, séculos I a III"></div><div class="curva-bloco" aria-hidden="true"><svg viewBox="0 0 200 100" preserveAspectRatio="none"><path d="M0 100 C 60 100 70 8 100 8 C 130 8 140 100 200 100 Z" fill="#e6dbc7"/></svg></div></div>
+<div class="titulo-aula">
+  <h1>Método, dados e tabelas</h1>
+  <p class="meta">Aula 1 · 4 de setembro de 2026</p>
+  <p class="standfirst">O que é Estatística, as fases de um estudo, população e amostra, tipos de variável e como organizar os dados em tabelas de frequência e gráficos.</p>
+</div>
+<main id="conteudo">
+<div class="aula">
+  <aside class="sumario" aria-label="Sumário da aula"><details><summary><h2>Nesta aula</h2></summary><ol>
+<li><a href="#metodo">O método estatístico</a></li>
+<li><a href="#populacao">População e amostra</a></li>
+<li><a href="#variaveis">Tipos de variável</a></li>
+<li><a href="#tabelas">Tabelas e frequências</a></li>
+<li><a href="#graficos">Gráficos</a></li>
+<li><a href="#exercicios">Exercícios</a></li>
+  </ol></details></aside>
+  <article class="texto">
+<section id="metodo">
+<h2>O método estatístico</h2>
+<p>A Estatística fornece métodos para coletar, organizar, analisar e interpretar dados e, com isso, apoiar decisões. A <strong>Estatística Descritiva</strong> resume os dados em tabelas, gráficos e medidas; a <strong>Estatística Indutiva</strong> (inferência) tira conclusões sobre a população a partir de uma parte dela.</p>
+<p>As fases do método, na ordem do slide:</p>
+<ol>
+<li><strong>Definição do problema</strong>: objetivo, revisão do tema, hipóteses e variáveis.</li>
+<li><strong>Planejamento</strong>: censo ou amostragem, cronograma, instrumento de coleta, equipe.</li>
+<li><strong>Coleta dos dados.</strong></li>
+<li><strong>Apuração</strong>: contagem das frequências (à mão ou por programa).</li>
+<li><strong>Apresentação</strong>: tabelas e gráficos.</li>
+<li><strong>Análise e interpretação</strong>: o que os dados significam para o problema.</li>
+</ol>
+<p class="praticar"><a class="btn" href="#praticar-conceitos">Praticar</a></p>
+</section>
+
+<section id="populacao">
+<h2>População e amostra</h2>
+<p><strong>População</strong> é o conjunto de indivíduos ou objetos com pelo menos uma característica comum que se quer estudar; pode ser finita (usuários cadastrados num sistema) ou infinita (o fluxo de requisições a um servidor ao longo do tempo). <strong>Amostra</strong> é um subconjunto da população, usado porque estudar todos custa tempo e dinheiro, ou é impossível.</p>
+<div class="exemplo"><strong>Exercício do slide</strong>Para avaliar o tempo médio de resposta, foram selecionadas 200 requisições dentre todas as processadas num dia. População: todas as requisições do dia; amostra: as 200 selecionadas.</div>
+<p>A <strong>amostragem aleatória</strong> usa sorteio; a <strong>de conveniência</strong> usa o que está disponível. Os planos aleatórios (simples, estratificada, sistemática, por conglomerados) estão na Aula 6.</p>
+<p class="praticar"><a class="btn" href="#praticar-conceitos">Praticar</a></p>
+</section>
+
+<section id="variaveis">
+<h2>Tipos de variável</h2>
+<div class="tab-rola" data-ui><table class="dados"><thead><tr><th>Tipo</th><th>Subtipo</th><th>Exemplo</th></tr></thead><tbody>
+<tr><th rowspan="2">Qualitativa (categórica)</th><td>Nominal: categorias sem ordem</td><td>tipo de usuário; curso; cor dos cabelos</td></tr>
+<tr><td>Ordinal: categorias com ordem</td><td>avaliação "aprovado, regular, insatisfeito"; porte pequeno/médio/grande</td></tr>
+<tr><th rowspan="2">Quantitativa</th><td>Discreta: contagem</td><td>número de registros; número de filhos</td></tr>
+<tr><td>Contínua: medida, qualquer valor num intervalo</td><td>tempo de resposta; renda; temperatura</td></tr></tbody></table></div>
+<p>Uma pista: se a resposta vem de <strong>contar</strong>, é discreta; se vem de <strong>medir</strong>, contínua. Uma variável numérica transformada em categorias ("legal" ou "em excesso") passa a ser qualitativa.</p>
+<p class="praticar"><a class="btn" href="#praticar-conceitos">Praticar</a></p>
+</section>
+
+<section id="tabelas">
+<h2>Tabelas e frequências</h2>
+<p>Pelas normas do IBGE, a tabela é delimitada por traços horizontais e não tem traços verticais nas bordas; nenhuma casa fica em branco; totais destacados; mesma quantidade de casas decimais. A <strong>fonte</strong> vai no rodapé.</p>
+<ul>
+<li><strong>Frequência absoluta</strong> $f_i$: quantas vezes o valor aparece. <strong>Relativa</strong>: $fr_i=f_i/n$ (em %: ×100). <strong>Acumulada</strong> $F_i$: soma das frequências até a classe.</li>
+<li><strong>Amplitude total</strong>: $A = X_{max}-X_{min}$.</li>
+<li><strong>Tabela de contingência</strong>: dupla entrada, cruzando duas variáveis qualitativas, com totais nas margens.</li>
+</ul>
+<h3>Dados agrupados em classes</h3>
+<p>Para variável contínua (ou discreta com muitos valores): número de classes $K=5$ se $n\le25$, senão Sturges $K=1+3{,}3\log n$; amplitude de classe $h=A/K$.</p>
+<div class="exemplo"><strong>Exemplo do slide</strong>25 tempos de resposta de 80 a 155 ms: $A=75$, $K=5$, $h=15$. Classes [80, 95), [95, 110), …, [140, 155] com frequências 4, 4, 5, 5, 7.</div>
+<p class="praticar"><a class="btn" href="#praticar-tabelas">Praticar</a></p>
+</section>
+
+<section id="graficos">
+<h2>Gráficos</h2>
+<ul>
+<li><strong>Barras</strong> (categorias no eixo vertical) e <strong>colunas</strong> (categorias no eixo horizontal): dados qualitativos, comparação entre categorias.</li>
+<li><strong>Linhas</strong>: quando uma variável é o tempo; mostra tendência.</li>
+<li><strong>Setores</strong>: participação de cada categoria no total, para variáveis nominais.</li>
+<li><strong>Cartograma</strong>: frequências projetadas num mapa.</li>
+<li><strong>Histograma</strong>: retângulos adjacentes para dados agrupados em classes.</li>
+</ul>
+<p>Todo gráfico tem título (abaixo dele, segundo o slide), escalas com unidades, legenda à direita e fonte. Para comparar grupos numa tabela de contingência (como falhas por tipo de sistema), o gráfico de <strong>colunas agrupadas</strong> com percentuais dentro de cada grupo é o mais claro.</p>
+<p class="praticar"><a class="btn" href="#praticar-tabelas">Praticar</a></p>
+</section>
+  </article>
+</div>
+<section class="exercicios" id="exercicios" aria-labelledby="ex-tit">
+  <div class="ex-faixa"><h2 id="ex-tit">Exercícios</h2>
+  <p>Escolha as fórmulas, ligue cada dado à sua variável e veja a conta montada com as suas escolhas. Só depois de marcar a alternativa você descobre se acertou. V1 é a questão da lista; V2 e V3 trocam os dados.</p></div>
+<section class="pratica" id="praticar-conceitos" data-secao="conceitos">
+  <h3>Método, população e variáveis</h3>
+  <p class="sub">Lista de Estatística Descritiva · <span data-conta>0</span> questões, cada uma em três versões.</p>
+  <div class="pratica-lista"></div>
+</section>
+<section class="pratica" id="praticar-tabelas" data-secao="tabelas">
+  <h3>Tabelas, frequências e gráficos</h3>
+  <p class="sub">Lista de Estatística Descritiva e exemplos do slide · <span data-conta>0</span> questões, cada uma em três versões.</p>
+  <div class="pratica-lista"></div>
+</section>
+</section>
+</main>
+<footer class="rodape">
+  <div class="topo"><div>Probabilidade e Estatística · UFMT, Sistemas de Informação, 2º semestre de 2026. Professor Fernando H. A. Moraes Neto. Site de estudo feito a partir dos slides e das listas dele.</div><a href="#topo">Voltar ao topo</a></div>
+  <div></div>
+  <p class="grande"><small>Avaliação Escrita II</small>2 de dezembro</p>
+  <div class="meta"><span><a href="index.html">Início</a> · <a href="index.html#bim1">1º bimestre</a> · <a href="index.html#bim2">2º bimestre</a></span><span>Progresso salvo neste navegador</span><span>Cuiabá, 2026</span></div>
+  <p class="creditos">Imagens: “Tabuleiros de Galton (antes e depois)”, Exhibit made by Estes Objethos Atelier, photo by Rodrigo Tetsuo Argenton, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Tabuleiros_de_Galton_(antes_e_depois).jpg">Wikimedia Commons</a>; “Portrait of Carl Friedrich Gauß (1777-1855)”, Christian Albrecht Jensen, public domain, <a href="https://commons.wikimedia.org/wiki/File:Carl_Friedrich_Gauss_1840_by_Jensen.jpg">Wikimedia Commons</a>; “William Sealy Gosset Chemist &amp; Statistician 1876 - 1937 Chief Brewer Student &#x27;t&#x27; test”, Spudgun67, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/w/index.php?curid=74827112">Wikimedia Commons</a>; “Geographical and Statistic table of the Dept. Hautes-Alpes BWB 763”, AnonymousUnknown author, CC BY 4.0, <a href="https://commons.wikimedia.org/w/index.php?curid=98694327">Wikimedia Commons</a>; “Gaming Die”, Pakistan (ancient region of Gandhara) or Afghanistan maker, public domain (CC0), <a href="https://www.metmuseum.org/art/collection/search/38716">The Metropolitan Museum of Art</a>; “St. James Gate Brewery, Dublin, Eire”, Jolaus, CC0, <a href="https://commons.wikimedia.org/w/index.php?curid=155881060">Wikimedia Commons</a>. Fonte Switzer (Indian Type Foundry, licença ITF FFL). Fórmulas com KaTeX (MIT).</p>
+</footer>
+<script src="assets/katex/katex.min.js"></script><script src="assets/katex/auto-render.min.js"></script><script src="js/tabelas.js"></script><script src="js/formulas.js"></script><script src="js/motor.js"></script><script src="js/tipos.js"></script><script src="data/a1.js"></script><script src="js/ui.js"></script><script src="js/site.js"></script>
+</body>
+</html>

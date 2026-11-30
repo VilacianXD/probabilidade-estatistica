@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 9 · Inferência: amostras e intervalos · Probabilidade e Estatística</title>
+<meta name="description" content="Da média de uma amostra até uma frase como &quot;com 95% de confiança, a média está entre 1,8 e 2,2 segundos&quot;: distribuição amostral, Teorema Central do Limite, estimadores e intervalos de confiança.">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-aula="a9" id="topo">
+<a class="pula" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+  <a class="marca" href="index.html">Prob&amp;Est</a>
+  <nav aria-label="Bimestres"><a href="index.html#bim1">1º bimestre</a><a href="index.html#bim2" aria-current="page">2º bimestre</a></nav>
+  <a class="btn" href="#exercicios">Ir aos exercícios</a>
+</header>
+<div class="masthead"><div><img src="assets/img/tabuleiro-de-galton.jpg" alt="Dois tabuleiros de Galton de madeira; no da direita as bolinhas caídas formam a curva em sino" class="deriva"></div><div class="bloco"></div><div><img src="assets/img/placa-gosset.jpg" alt="Placa azul em homenagem a William Sealy Gosset, o Student da distribuição t"></div><div class="curva-bloco" aria-hidden="true"><svg viewBox="0 0 200 100" preserveAspectRatio="none"><path d="M0 100 C 60 100 70 8 100 8 C 130 8 140 100 200 100 Z" fill="#e6dbc7"/></svg></div></div>
+<div class="titulo-aula">
+  <h1>Inferência: amostras e intervalos</h1>
+  <p class="meta">Aula 9 · 21 de outubro de 2026</p>
+  <p class="standfirst">Da média de uma amostra até uma frase como "com 95% de confiança, a média está entre 1,8 e 2,2 segundos": distribuição amostral, Teorema Central do Limite, estimadores e intervalos de confiança.</p>
+</div>
+<main id="conteudo">
+<div class="aula">
+  <aside class="sumario" aria-label="Sumário da aula"><details><summary><h2>Nesta aula</h2></summary><ol>
+<li><a href="#inferencia">Parâmetro e estatística</a></li>
+<li><a href="#dist-media">Distribuição amostral da média</a></li>
+<li><a href="#dist-prop">Distribuição amostral da proporção</a></li>
+<li><a href="#dist-dif">Diferença entre duas médias</a></li>
+<li><a href="#estimadores">Estimadores e suas propriedades</a></li>
+<li><a href="#ic-media">Intervalo de confiança para a média</a></li>
+<li><a href="#ic-prop">Intervalo de confiança para a proporção</a></li>
+<li><a href="#tamanho">Tamanho da amostra</a></li>
+<li><a href="#ic-dif">Intervalos para diferenças</a></li>
+<li><a href="#exercicios">Exercícios</a></li>
+  </ol></details></aside>
+  <article class="texto">
+<section id="inferencia">
+<h2>Parâmetro e estatística</h2>
+<p><strong>Inferência estatística</strong> é o conjunto de técnicas, baseadas em probabilidade, que tiram conclusões sobre a população a partir de uma amostra. Ela resolve dois problemas: <strong>estimação</strong> (quanto vale um parâmetro) e <strong>teste de hipóteses</strong> (se uma afirmação sobre o parâmetro se sustenta).</p>
+<ul>
+<li><strong>Parâmetro</strong> descreve a população e em geral é desconhecido: $p$, $\mu$, $\sigma^2$, $\sigma$, $N$.</li>
+<li><strong>Estatística</strong> descreve a amostra e é calculada com os dados: $\hat p$, $\bar X$, $s^2$, $s$, $n$.</li>
+<li><strong>Estimador</strong> é a estatística usada para estimar um parâmetro; <strong>estimativa</strong> é o valor que ele assume numa amostra concreta.</li>
+</ul>
+<div class="exemplo"><strong>Exemplo 1 do slide</strong>Em 1.000 habitantes, 585 se declararam insatisfeitos com o governo. População: os habitantes do estado; amostra: os 1.000; parâmetro: a proporção $p$ de insatisfeitos no estado; estatística: $\hat p = 585/1000 = 0{,}585$.</div>
+<p>Uma pergunta que a lista repete: o parâmetro é um <strong>valor médio</strong> ou uma <strong>proporção</strong>? Se cada elemento dá um número (horas extras, custo, tempo), o parâmetro é uma média $\mu$. Se cada elemento só "tem ou não tem" a característica (cumpre a LGPD ou não), o parâmetro é uma proporção $p$.</p>
+<p class="praticar"><a class="btn" href="#praticar-conceitos">Praticar</a></p>
+</section>
+
+<section id="dist-media">
+<h2>Distribuição amostral da média</h2>
+<p>Cada amostra de tamanho $n$ dá uma média $\bar X$ diferente. Por isso $\bar X$ é uma variável aleatória, e a distribuição dela (considerando todas as amostras possíveis) é a <strong>distribuição amostral</strong>. O slide mostra isso com a população $\{1, 3, 5\}$: as 9 amostras de tamanho 2 dão médias de 1 a 5, com média das médias igual a $\mu = 3$ e variância $\frac{4}{3} = \frac{8/3}{2} = \frac{\sigma^2}{n}$.</p>
+<div class="formula">$$E(\bar X)=\mu \qquad V(\bar X)=\frac{\sigma^2}{n} \qquad \sigma_{\bar X}=\frac{\sigma}{\sqrt n}\ \text{(erro padrão)}$$<p>O erro padrão diminui quando $n$ aumenta: a média amostral fica mais perto de $\mu$.</p></div>
+<p>Se a população é normal, $\bar X \sim N\!\left(\mu, \frac{\sigma^2}{n}\right)$ para qualquer $n$. Se não é, o <strong>Teorema Central do Limite</strong> garante a mesma coisa de forma aproximada quando $n$ é suficientemente grande:</p>
+<div class="formula">$$Z=\frac{\bar X-\mu}{\sigma/\sqrt n}\ \longrightarrow\ N(0,1)$$</div>
+<figure class="figura"><video src="assets/video/tcl.mp4" poster="assets/video/tcl.jpg" muted loop playsinline autoplay preload="none" aria-label="Animação: médias de amostras empilhando-se até formar a curva normal"></video><figcaption>Médias de muitas amostras empilhadas: quanto maior $n$, mais estreita e mais normal fica a distribuição de $\bar X$.</figcaption></figure>
+<p>Na prática, a conta é a da normal com um detalhe: o desvio é o erro padrão $\sigma/\sqrt n$, não $\sigma$. Esquecer a raiz de $n$ é o erro mais comum da lista.</p>
+<div class="exemplo"><strong>Exemplo 2 do slide</strong>Cheques por hora: $\mu = 100$, $\sigma = 20$, $n = 16$. Então $\sigma_{\bar X}=20/4=5$ e $P(90\lt \bar X\lt 110)=P(-2\lt Z\lt 2)=2\times0{,}4772=0{,}9544$.</div>
+<div class="vivo" data-vivo="z" id="vivo-a9" data-titulo="Arraste z e leia a tabela" data-texto="Depois de padronizar, toda pergunta vira uma área sob a normal padrão. A tabela do professor dá a área de 0 até z; o resto é somar ou subtrair de 0,5."></div>
+<p class="praticar"><a class="btn" href="#praticar-media">Praticar</a></p>
+</section>
+
+<section id="dist-prop">
+<h2>Distribuição amostral da proporção</h2>
+<p>Marque cada elemento com 1 se tem a característica e 0 se não tem. O total de "uns" na amostra é binomial, e a proporção amostral é $\hat p = Y/n$. Pelo TCL, quando $np \ge 5$ e $n(1-p)\ge 5$:</p>
+<div class="formula">$$\hat p \sim N\!\left(p,\ \frac{p(1-p)}{n}\right) \qquad Z=\frac{\hat p-p}{\sqrt{\frac{p(1-p)}{n}}}$$<p>No erro padrão entra o $p$ da população (o que o enunciado afirma), não o $\hat p$.</p></div>
+<div class="exemplo"><strong>Exemplo 3 do slide</strong>$p = 0{,}30$ e $n = 100$: $\sigma_{\hat p}=\sqrt{0{,}3\cdot0{,}7/100}=0{,}0458$. $P(0{,}20\lt \hat p\lt 0{,}45)$: $z_1=-2{,}18$ e $z_2=3{,}27$, logo $0{,}4854+0{,}4995=0{,}9849$.</div>
+<p class="praticar"><a class="btn" href="#praticar-prop">Praticar</a></p>
+</section>
+
+<section id="dist-dif">
+<h2>Diferença entre duas médias</h2>
+<p>Com amostras independentes de duas populações, a diferença das médias também é normal (exatamente, se as populações são normais; pelo TCL, se $n_1$ e $n_2$ passam de 30):</p>
+<div class="formula">$$\bar X_1-\bar X_2 \sim N\!\left(\mu_1-\mu_2,\ \frac{\sigma_1^2}{n_1}+\frac{\sigma_2^2}{n_2}\right)$$</div>
+<div class="exemplo"><strong>Exemplo 4 do slide</strong>Cursinho A: $\mu=5{,}5$, $\sigma=2{,}1$, $n=35$; B: $\mu=4{,}8$, $\sigma=2{,}0$, $n=37$. $P(\bar X_A-\bar X_B\gt 2)$: $z=(2-0{,}7)/\sqrt{2{,}1^2/35+2^2/37}=2{,}69$, logo $0{,}5-0{,}4964=0{,}0036$.</div>
+<p class="praticar"><a class="btn" href="#praticar-media">Praticar</a></p>
+</section>
+
+<section id="estimadores">
+<h2>Estimadores e suas propriedades</h2>
+<p>O slide dos rifles resume a ideia: queremos um estimador que, <strong>em média, acerte o alvo</strong> e que <strong>não espalhe muito</strong>.</p>
+<ul>
+<li><strong>Não viesado:</strong> $E(T)=\theta$. Um estimador viesado tende a subestimar ou superestimar.</li>
+<li><strong>Eficiente:</strong> entre dois não viesados, o de menor variância.</li>
+<li><strong>Consistente:</strong> quando $n$ cresce, $E(T_n)\to\theta$ e $V(T_n)\to 0$.</li>
+</ul>
+<p>$\bar X$ e $\hat p$ são não viesados e eficientes. Para a variância, $\hat\sigma^2=\frac{\sum(X_i-\bar X)^2}{n}$ é viesado; $s^2=\frac{\sum(X_i-\bar X)^2}{n-1}$ não é. A <strong>estimação pontual</strong> dá um único número (ex.: $\hat p = 100/500 = 0{,}2$ de empresas que sonegaram), mas não diz o tamanho do erro. Para isso existe o intervalo.</p>
+<p class="praticar"><a class="btn" href="#praticar-conceitos">Praticar</a></p>
+</section>
+
+<section id="ic-media">
+<h2>Intervalo de confiança para a média</h2>
+<p>Um intervalo de confiança de $100(1-\alpha)\%$ é construído de modo que, antes de tirar a amostra, $P(I\lt \theta\lt S)=1-\alpha$. Se repetíssemos a amostragem muitas vezes, $100(1-\alpha)\%$ dos intervalos conteriam o parâmetro. O $\alpha$ é o <strong>nível de significância</strong>; $1-\alpha$, o <strong>nível de confiança</strong>.</p>
+<figure class="figura"><video src="assets/video/ic.mp4" poster="assets/video/ic.jpg" muted loop playsinline autoplay preload="none" aria-label="Animação: vários intervalos de confiança; a maioria cruza a média verdadeira"></video><figcaption>Vinte amostras, vinte intervalos de 95%: em média, um deles não contém $\mu$. A confiança é do método, não de um intervalo isolado.</figcaption></figure>
+<h3>σ conhecido: z</h3>
+<div class="formula">$$\left[\bar X - z_{\alpha/2}\frac{\sigma}{\sqrt n};\ \bar X + z_{\alpha/2}\frac{\sigma}{\sqrt n}\right] \qquad E=z_{\alpha/2}\frac{\sigma}{\sqrt n}$$</div>
+<table class="dados"><thead><tr><th>Confiança</th><th>90%</th><th>95%</th><th>99%</th></tr></thead><tbody><tr><th>$\alpha$</th><td>0,10</td><td>0,05</td><td>0,01</td></tr><tr><th>$z_{\alpha/2}$</th><td>1,645</td><td>1,960</td><td>2,575</td></tr></tbody></table>
+<div class="exemplo"><strong>Exemplo 6 do slide</strong>$\sigma=200$, $n=36$, $\bar X=2400$, 95%: $E=1{,}96\cdot200/6=65{,}33$, logo $[2334{,}67;\ 2465{,}33]$.</div>
+<h3>σ desconhecido: t de Student</h3>
+<p>Quando só temos o desvio da amostra $s$, a variabilidade extra pede a distribuição <strong>t de Student</strong> com $n-1$ graus de liberdade. Ela é centrada no zero, em forma de sino, mais baixa e com caudas mais pesadas que a normal; quanto mais graus de liberdade, mais parecida com a normal.</p>
+<figure class="figura"><video src="assets/video/t-normal.mp4" poster="assets/video/t-normal.jpg" muted loop playsinline autoplay preload="none" aria-label="Animação: a curva t com poucos graus de liberdade se aproxima da normal conforme gl cresce"></video><figcaption>A t com 2, 5 e 29 graus de liberdade contra a normal padrão.</figcaption></figure>
+<div class="formula">$$\left[\bar X - t_{(\alpha/2;\,n-1)}\frac{s}{\sqrt n};\ \bar X + t_{(\alpha/2;\,n-1)}\frac{s}{\sqrt n}\right]$$<p>Na tabela do professor, procure a linha $n-1$ e a coluna unilateral $\alpha/2$ (que é a mesma coluna bilateral $\alpha$).</p></div>
+<div class="exemplo"><strong>Exemplo 7 do slide</strong>$n=25$, $\bar X=2300$, $s=220$, 90%: $t_{(0{,}05;24)}=1{,}711$, $E=1{,}711\cdot220/5=75{,}28$, logo $[2224{,}72;\ 2375{,}28]$.</div>
+<h3>Amostras grandes (n maior que 30)</h3>
+<p>Mesmo sem normalidade, pelo TCL usamos $z$; se $\sigma$ não é conhecido, $s$ ocupa o lugar dele. No Exemplo 8 (86% de confiança) o z não está na tabelinha do slide: a área de 0 até ele é $0{,}86/2=0{,}43$, e a tabela dá $z=1{,}48$.</p>
+<p class="praticar"><a class="btn" href="#praticar-ic-media">Praticar</a></p>
+</section>
+
+<section id="ic-prop">
+<h2>Intervalo de confiança para a proporção</h2>
+<p>Mesma lógica, agora com $\hat p$ e o erro padrão estimado com ele mesmo (não conhecemos $p$):</p>
+<div class="formula">$$\left[\hat p - z_{\alpha/2}\sqrt{\frac{\hat p(1-\hat p)}{n}};\ \hat p + z_{\alpha/2}\sqrt{\frac{\hat p(1-\hat p)}{n}}\right]$$</div>
+<div class="exemplo"><strong>Exemplo 9 do slide</strong>260 de 500 eleitores favoráveis, 90%: $\hat p=0{,}52$, $E=1{,}645\sqrt{0{,}52\cdot0{,}48/500}=0{,}0368$, logo $[48{,}32\%;\ 55{,}68\%]$.</div>
+<p><strong>Por que não aumentar sempre a confiança?</strong> Com $n$ fixo, mais confiança alarga o intervalo e a estimativa perde precisão.</p>
+<p class="praticar"><a class="btn" href="#praticar-ic-prop">Praticar</a></p>
+</section>
+
+<section id="tamanho">
+<h2>Tamanho da amostra</h2>
+<p>Isolando $n$ na margem de erro $E$:</p>
+<div class="formula">$$n=\frac{(z_{\alpha/2})^2\,\sigma^2}{E^2} \qquad\qquad n=\frac{(z_{\alpha/2})^2\,p^*(1-p^*)}{E^2}$$<p>Arredonde sempre para cima. Sem $\sigma$, use um estudo anterior ou o $s$ de uma amostra piloto. Sem $p^*$, use uma amostra anterior, um piloto, ou $p^*=0{,}5$ (o maior $n$ possível).</p></div>
+<p class="praticar"><a class="btn" href="#praticar-tamanho">Praticar</a></p>
+</section>
+
+<section id="ic-dif">
+<h2>Intervalos para diferenças</h2>
+<p>Para comparar duas populações independentes: se o intervalo da diferença <strong>contém o zero</strong>, os dados não mostram diferença; se fica todo de um lado do zero, há evidência de diferença.</p>
+<div class="formula">$$(\bar X_1-\bar X_2)\pm z_{\alpha/2}\sqrt{\frac{\sigma_1^2}{n_1}+\frac{\sigma_2^2}{n_2}}$$<p>Variâncias desconhecidas e supostas iguais: troque $z$ por $t_{(\alpha/2;\,n_1+n_2-2)}$ e use $s_c\sqrt{\frac1{n_1}+\frac1{n_2}}$, com $s_c^2=\frac{(n_1-1)s_1^2+(n_2-1)s_2^2}{n_1+n_2-2}$.</p></div>
+<div class="formula">$$(\hat p_1-\hat p_2)\pm z_{\alpha/2}\sqrt{\frac{\hat p_1(1-\hat p_1)}{n_1}+\frac{\hat p_2(1-\hat p_2)}{n_2}}$$</div>
+<div class="exemplo"><strong>Exemplo 12 do slide</strong>Escritório I: 35 erros em 250; II: 27 em 300. 90%: $\hat p_1=0{,}14$, $\hat p_2=0{,}09$, $E=1{,}645\sqrt{0{,}14\cdot0{,}86/250+0{,}09\cdot0{,}91/300}=0{,}0452$, logo $[0{,}0048;\ 0{,}0952]$. O zero ficou de fora: o escritório I erra mais.</div>
+<p class="praticar"><a class="btn" href="#praticar-ic-dif">Praticar</a></p>
+</section>
+  </article>
+</div>
+<section class="exercicios" id="exercicios" aria-labelledby="ex-tit">
+  <div class="ex-faixa"><h2 id="ex-tit">Exercícios</h2>
+  <p>Escolha as fórmulas, ligue cada dado à sua variável e veja a conta montada com as suas escolhas. Só depois de marcar a alternativa você descobre se acertou. V1 é a questão da lista; V2 e V3 trocam os dados.</p></div>
+<section class="pratica" id="praticar-conceitos" data-secao="conceitos">
+  <h3>Parâmetros, estimadores e interpretação</h3>
+  <p class="sub">Lista de Distribuição Amostral e Lista de Intervalo de Confiança · <span data-conta>0</span> questões, cada uma em três versões.</p>
+  <div class="pratica-lista"></div>
+</section>
+<section class="pratica" id="praticar-media" data-secao="media">
+  <h3>Distribuição amostral da média</h3>
+  <p class="sub">Lista de Distribuição Amostral · <span data-conta>0</span> questões, cada uma em três versões.</p>
+  <div class="pratica-lista"></div>
+</section>
+<section class="pratica" id="praticar-prop" data-secao="prop">
+  <h3>Distribuição amostral da proporção</h3>
+  <p class="sub">Lista de Distribuição Amostral · <span data-conta>0</span> questões, cada uma em três versões.</p>
+  <div class="pratica-lista"></div>
+</section>
+<section class="pratica" id="praticar-ic-media" data-secao="ic-media">
+  <h3>Intervalo de confiança para a média</h3>
+  <p class="sub">Lista de Intervalo de Confiança · <span data-conta>0</span> questões, cada uma em três versões.</p>
+  <div class="pratica-lista"></div>
+</section>
+<section class="pratica" id="praticar-ic-prop" data-secao="ic-prop">
+  <h3>Intervalo de confiança para a proporção</h3>
+  <p class="sub">Lista de Intervalo de Confiança · <span data-conta>0</span> questões, cada uma em três versões.</p>
+  <div class="pratica-lista"></div>
+</section>
+<section class="pratica" id="praticar-tamanho" data-secao="tamanho">
+  <h3>Tamanho da amostra</h3>
+  <p class="sub">Lista de Intervalo de Confiança · <span data-conta>0</span> questões, cada uma em três versões.</p>
+  <div class="pratica-lista"></div>
+</section>
+<section class="pratica" id="praticar-ic-dif" data-secao="ic-dif">
+  <h3>Intervalos para diferenças</h3>
+  <p class="sub">Lista de Intervalo de Confiança e exemplos do slide · <span data-conta>0</span> questões, cada uma em três versões.</p>
+  <div class="pratica-lista"></div>
+</section>
+</section>
+</main>
+<footer class="rodape">
+  <div class="topo"><div>Probabilidade e Estatística · UFMT, Sistemas de Informação, 2º semestre de 2026. Professor Fernando H. A. Moraes Neto. Site de estudo feito a partir dos slides e das listas dele.</div><a href="#topo">Voltar ao topo</a></div>
+  <div></div>
+  <p class="grande"><small>Avaliação Escrita II</small>2 de dezembro</p>
+  <div class="meta"><span><a href="index.html">Início</a> · <a href="index.html#bim1">1º bimestre</a> · <a href="index.html#bim2">2º bimestre</a></span><span>Progresso salvo neste navegador</span><span>Cuiabá, 2026</span></div>
+  <p class="creditos">Imagens: “Tabuleiros de Galton (antes e depois)”, Exhibit made by Estes Objethos Atelier, photo by Rodrigo Tetsuo Argenton, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Tabuleiros_de_Galton_(antes_e_depois).jpg">Wikimedia Commons</a>; “Portrait of Carl Friedrich Gauß (1777-1855)”, Christian Albrecht Jensen, public domain, <a href="https://commons.wikimedia.org/wiki/File:Carl_Friedrich_Gauss_1840_by_Jensen.jpg">Wikimedia Commons</a>; “William Sealy Gosset Chemist &amp; Statistician 1876 - 1937 Chief Brewer Student &#x27;t&#x27; test”, Spudgun67, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/w/index.php?curid=74827112">Wikimedia Commons</a>; “Geographical and Statistic table of the Dept. Hautes-Alpes BWB 763”, AnonymousUnknown author, CC BY 4.0, <a href="https://commons.wikimedia.org/w/index.php?curid=98694327">Wikimedia Commons</a>; “Gaming Die”, Pakistan (ancient region of Gandhara) or Afghanistan maker, public domain (CC0), <a href="https://www.metmuseum.org/art/collection/search/38716">The Metropolitan Museum of Art</a>; “St. James Gate Brewery, Dublin, Eire”, Jolaus, CC0, <a href="https://commons.wikimedia.org/w/index.php?curid=155881060">Wikimedia Commons</a>. Fonte Switzer (Indian Type Foundry, licença ITF FFL). Fórmulas com KaTeX (MIT).</p>
+</footer>
+<script src="assets/katex/katex.min.js"></script><script src="assets/katex/auto-render.min.js"></script><script src="js/tabelas.js"></script><script src="js/formulas.js"></script><script src="js/motor.js"></script><script src="js/tipos.js"></script><script src="data/a9.js"></script><script src="js/ui.js"></script><script src="js/site.js"></script>
+</body>
+</html>

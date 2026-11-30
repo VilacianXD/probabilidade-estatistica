@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 10 · Teste de hipóteses · Probabilidade e Estatística</title>
+<meta name="description" content="Decidir, com uma amostra, se uma afirmação sobre a população se sustenta: hipóteses, erros tipo I e II, região crítica, p-valor, testes z e t para a média, teste para a proporção, duas médias e qui-quadrado.">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-aula="a10" id="topo">
+<a class="pula" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+  <a class="marca" href="index.html">Prob&amp;Est</a>
+  <nav aria-label="Bimestres"><a href="index.html#bim1">1º bimestre</a><a href="index.html#bim2" aria-current="page">2º bimestre</a></nav>
+  <a class="btn" href="#exercicios">Ir aos exercícios</a>
+</header>
+<div class="masthead"><div><img src="assets/img/cervejaria-st-james-gate.jpg" alt="Prédios de tijolo da cervejaria St. James&#x27;s Gate, em Dublin, onde Gosset trabalhava" class="deriva"></div><div class="bloco"></div><div><img src="assets/img/placa-gosset.jpg" alt="Placa em homenagem a William Sealy Gosset, o Student do teste t"></div><div class="curva-bloco" aria-hidden="true"><svg viewBox="0 0 200 100" preserveAspectRatio="none"><path d="M0 100 C 60 100 70 8 100 8 C 130 8 140 100 200 100 Z" fill="#e6dbc7"/></svg></div></div>
+<div class="titulo-aula">
+  <h1>Teste de hipóteses</h1>
+  <p class="meta">Aula 10 · 4 de novembro de 2026</p>
+  <p class="standfirst">Decidir, com uma amostra, se uma afirmação sobre a população se sustenta: hipóteses, erros tipo I e II, região crítica, p-valor, testes z e t para a média, teste para a proporção, duas médias e qui-quadrado.</p>
+</div>
+<main id="conteudo">
+<div class="aula">
+  <aside class="sumario" aria-label="Sumário da aula"><details><summary><h2>Nesta aula</h2></summary><ol>
+<li><a href="#hipoteses">As duas hipóteses</a></li>
+<li><a href="#erros">Erros tipo I e tipo II</a></li>
+<li><a href="#passos">Como se faz um teste</a></li>
+<li><a href="#th-z">Média com σ conhecido</a></li>
+<li><a href="#th-t">Média com σ desconhecido: teste t</a></li>
+<li><a href="#th-p">Teste para uma proporção</a></li>
+<li><a href="#th-2">Comparação de duas médias</a></li>
+<li><a href="#qui">Testes qui-quadrado</a></li>
+<li><a href="#exercicios">Exercícios</a></li>
+  </ol></details></aside>
+  <article class="texto">
+<section id="hipoteses">
+<h2>As duas hipóteses</h2>
+<p>O teste de hipóteses decide se uma suposição sobre um parâmetro é ou não apoiada pelos dados. A suposição vira <strong>hipótese estatística</strong>; a regra que decide vira o <strong>teste</strong>. Sempre há duas hipóteses complementares:</p>
+<ul>
+<li>$H_0$, <strong>hipótese nula</strong>: a situação de referência, com o sinal de igualdade ($\mu = \mu_0$, $p = p_0$).</li>
+<li>$H_1$, <strong>hipótese alternativa</strong>: o que se quer mostrar (é diferente, aumentou, diminuiu).</li>
+</ul>
+<div class="exemplo"><strong>Lâmpadas (slide)</strong>O processo padrão dá vida média de 1.400 horas. Para mostrar que o novo processo é melhor: $H_0:\mu\le 1.400$ (ou $\mu=1.400$) contra $H_1:\mu\gt 1.400$.</div>
+<p><strong>Rejeitar $H_0$</strong> equivale a dizer "$H_0$ é falsa". <strong>Não rejeitar</strong> não prova que $H_0$ é verdadeira: só diz que os dados não trazem evidência forte contra ela.</p>
+<h3>Bilateral ou unilateral</h3>
+<p>Quem decide é $H_1$. "Diferente" ($\ne$) dá teste <strong>bilateral</strong>, com a região crítica dividida nas duas caudas. "Maior" ($\gt $) dá <strong>unilateral à direita</strong>; "menor" ($\lt $), <strong>unilateral à esquerda</strong>, com toda a região crítica numa cauda só.</p>
+<p class="praticar"><a class="btn" href="#praticar-conceitos">Praticar</a></p>
+</section>
+
+<section id="erros">
+<h2>Erros tipo I e tipo II</h2>
+<div class="tab-rola" data-ui><table class="dados"><thead><tr><th></th><th>$H_0$ verdadeira</th><th>$H_0$ falsa</th></tr></thead><tbody><tr><th>Não rejeitar $H_0$</th><td>Correto</td><td>Erro tipo II</td></tr><tr><th>Rejeitar $H_0$</th><td>Erro tipo I</td><td>Correto</td></tr></tbody></table></div>
+<div class="formula">$$\alpha = P(\text{rejeitar } H_0 \mid H_0 \text{ verdadeira}) \qquad \beta = P(\text{não rejeitar } H_0 \mid H_0 \text{ falsa})$$<p>$\alpha$ é o <strong>nível de significância</strong> (valores usuais: 1%, 5%, 10%); $1-\beta$ é o <strong>poder do teste</strong>.</p></div>
+<p>No exemplo das lâmpadas, o erro tipo I é aprovar o novo processo quando ele não é melhor (investimento sem retorno); o erro tipo II é rejeitar o novo processo quando ele é, de fato, melhor. Não dá para controlar os dois ao mesmo tempo: diminuir $\alpha$ aumenta $\beta$. Fixa-se $\alpha$ e, com amostras maiores, $\beta$ cai.</p>
+<p class="praticar"><a class="btn" href="#praticar-conceitos">Praticar</a></p>
+</section>
+
+<section id="passos">
+<h2>Como se faz um teste</h2>
+<ol>
+<li>Identifique as hipóteses $H_0$ e $H_1$.</li>
+<li>Escolha o nível de significância $\alpha$.</li>
+<li>Escolha a estatística de teste ($Z$ ou $T$) e calcule-a com a amostra.</li>
+<li>Ache o valor crítico na tabela e defina a região crítica.</li>
+<li>Conclua: se a estatística cai na região crítica, rejeite $H_0$; senão, não rejeite.</li>
+</ol>
+<p>A <strong>estatística de teste</strong> mede a distância entre o que a amostra mostrou e o que se esperaria se $H_0$ fosse verdadeira. A <strong>região crítica</strong> é o conjunto de valores que levam a rejeitar $H_0$; o <strong>valor crítico</strong> é a fronteira dela.</p>
+<figure class="figura"><video src="assets/video/area.mp4" poster="assets/video/area.jpg" muted loop playsinline autoplay preload="none" aria-label="Animação: a área de 0 até z cresce e o valor da tabela acompanha"></video><figcaption>O valor crítico sai da tabela pela área: para 5% bilateral, a área de 0 até $z$ é $0{,}475$ e a tabela dá $z = 1{,}96$.</figcaption></figure>
+<h3>Valores críticos na tabela do professor</h3>
+<p>Bilateral: procure a área $0{,}5-\alpha/2$. Unilateral: procure $0{,}5-\alpha$. Quando a área cai exatamente entre duas células (0,45 está entre 0,4495 e 0,4505), o professor usa o meio: $z=1{,}645$; e para 0,495, $z = 2{,}575$.</p>
+<div class="tab-rola" data-ui><table class="dados"><thead><tr><th>$\alpha$</th><th>10%</th><th>5%</th><th>3%</th><th>1%</th></tr></thead><tbody><tr><th>Bilateral $z_{\alpha/2}$</th><td>1,645</td><td>1,96</td><td>2,17</td><td>2,575</td></tr><tr><th>Unilateral $z_\alpha$</th><td>1,28</td><td>1,645</td><td>1,88</td><td>2,33</td></tr></tbody></table></div>
+<h3>p-valor</h3>
+<p>O <strong>p-valor</strong> é a probabilidade, supondo $H_0$ verdadeira, de obter um resultado tão extremo quanto o observado ou mais. Regra: <strong>se p-valor ≤ α, rejeite $H_0$</strong>. Abaixo de 0,01 a evidência contra $H_0$ é muito forte; entre 0,01 e 0,05, adequada; acima de 0,05, insuficiente.</p>
+<p class="praticar"><a class="btn" href="#praticar-conceitos">Praticar</a></p>
+</section>
+
+<section id="th-z">
+<h2>Média com σ conhecido</h2>
+<div class="formula">$$Z_0=\frac{\bar X-\mu_0}{\sigma/\sqrt n}$$<p>Bilateral: rejeita se $|Z_0|\gt z_{\alpha/2}$. À esquerda: se $Z_0\lt -z_\alpha$. À direita: se $Z_0\gt z_\alpha$.</p></div>
+<p>Com <strong>amostras grandes</strong> ($n\gt 30$), mesmo sem normalidade, o TCL permite usar a mesma estatística, com $s$ no lugar de $\sigma$ se ele for desconhecido.</p>
+<div class="exemplo"><strong>Exemplo 13 do slide</strong>Semana de trabalho: $\mu_0 = 39{,}2$ h, $n = 112$, $\bar X = 38{,}5$, $\sigma = 4{,}8$, $\alpha = 0{,}05$, bilateral. $Z_0 = (38{,}5-39{,}2)/(4{,}8/\sqrt{112}) = -1{,}54$. Como $|-1{,}54| \lt  1{,}96$, não rejeitamos $H_0$: não há evidência de mudança.</div>
+<div class="exemplo"><strong>Exemplo 15 do slide</strong>Escavadeira: $\mu_0 = 200$, $n = 35$, $\bar X = 240$, $s = 80$, à direita, 5%. $Z_0 = 40/(80/\sqrt{35}) = 2{,}96 \gt  1{,}645$: rejeita $H_0$, o custo aumentou.</div>
+<p class="praticar"><a class="btn" href="#praticar-media">Praticar</a></p>
+</section>
+
+<section id="th-t">
+<h2>Média com σ desconhecido: teste t</h2>
+<div class="formula">$$T_0=\frac{\bar X-\mu_0}{S/\sqrt n}\sim t_{n-1}$$<p>Bilateral: rejeita se $|T_0|\gt t_{(\alpha/2;\,n-1)}$. Unilateral: compare com $t_{(\alpha;\,n-1)}$. Na tabela, a coluna unilateral $\alpha$ é a mesma bilateral $2\alpha$.</p></div>
+<div class="exemplo"><strong>Exemplo 14 do slide</strong>Carros usados: $\mu_0 = 10.192$, $n=25$, $\bar X = 9.750$, $s=1.400$, bilateral 5%. $T_0=-442/280=-1{,}58$; $t_{(0{,}025;24)}=2{,}064$. Como $1{,}58\lt 2{,}064$, não rejeitamos $H_0$.</div>
+<p class="praticar"><a class="btn" href="#praticar-media">Praticar</a></p>
+</section>
+
+<section id="th-p">
+<h2>Teste para uma proporção</h2>
+<p>Com $np_0\ge5$ e $n(1-p_0)\ge5$:</p>
+<div class="formula">$$Z_0=\frac{\hat p-p_0}{\sqrt{\frac{p_0(1-p_0)}{n}}}$$<p>No teste, o erro padrão usa o $p_0$ de $H_0$ (no intervalo de confiança é que se usa $\hat p$).</p></div>
+<div class="exemplo"><strong>Exemplo 16 do slide</strong>A fábrica A diz ter 60% do mercado; numa amostra de 300, 198 têm carro da A. $\hat p = 0{,}66$; $Z_0 = 0{,}06/\sqrt{0{,}24/300} = 2{,}12$. Com $\alpha = 6\%$ bilateral, a área é $0{,}47$ e $z = 1{,}88$: rejeita $H_0$.</div>
+<p class="praticar"><a class="btn" href="#praticar-prop">Praticar</a></p>
+</section>
+
+<section id="th-2">
+<h2>Comparação de duas médias</h2>
+<div class="formula">$$Z_0=\frac{\bar X_1-\bar X_2-(\mu_1-\mu_2)}{\sqrt{\frac{\sigma_1^2}{n_1}+\frac{\sigma_2^2}{n_2}}}$$<p>Sob $H_0$, $\mu_1-\mu_2=0$. Com amostras grandes, $S_1$ e $S_2$ substituem os $\sigma$.</p></div>
+<div class="exemplo"><strong>Exemplo 17 do slide</strong>Beisebol: 60 jogos em 2002 com média 172 min, 50 em 2003 com média 166, $\sigma = 12$ nos dois. $H_1: \mu_{2002}\gt \mu_{2003}$. $Z_0 = 6/\sqrt{144/60+144/50} = 2{,}61 \gt  1{,}645$: as medidas reduziram a duração.</div>
+<p class="praticar"><a class="btn" href="#praticar-duas">Praticar</a></p>
+</section>
+
+<section id="qui">
+<h2>Testes qui-quadrado</h2>
+<p>Partem de tabelas de contingência com frequências <strong>observadas</strong> $O_i$ e comparam com as <strong>esperadas</strong> $E_i$:</p>
+<div class="formula">$$Q^2=\sum\frac{(O_i-E_i)^2}{E_i}$$<p>Rejeita $H_0$ se $Q^2\ge q_{(\alpha;\,gl)}$. Como não há tabela qui-quadrado entre os PDFs do professor, os exercícios trazem o valor crítico no enunciado.</p></div>
+<h3>Aderência</h3>
+<p>$H_0$: a variável segue o modelo proposto. $E_i = n\,p_i$ e $gl = k-1$ (k categorias). No dado do slide (60 lançamentos, $E_i = 10$), $Q^2 = 7{,}6 \lt  11{,}07$: não há evidência de que o dado seja viciado.</p>
+<h3>Independência</h3>
+<p>$H_0$: as variáveis são independentes. Em cada casela, $e_{ij}=\frac{\text{total da linha}\times\text{total da coluna}}{N}$, com $gl=(r-1)(c-1)$. Cada esperada deve ser pelo menos 5.</p>
+<p class="praticar"><a class="btn" href="#praticar-qui">Praticar</a></p>
+</section>
+  </article>
+</div>
+<section class="exercicios" id="exercicios" aria-labelledby="ex-tit">
+  <div class="ex-faixa"><h2 id="ex-tit">Exercícios</h2>
+  <p>Escolha as fórmulas, ligue cada dado à sua variável e veja a conta montada com as suas escolhas. Só depois de marcar a alternativa você descobre se acertou. V1 é a questão da lista; V2 e V3 trocam os dados.</p></div>
+<section class="pratica" id="praticar-conceitos" data-secao="conceitos">
+  <h3>Hipóteses, erros e decisão</h3>
+  <p class="sub">Lista de Teste de Hipóteses e slides · <span data-conta>0</span> questões, cada uma em três versões.</p>
+  <div class="pratica-lista"></div>
+</section>
+<section class="pratica" id="praticar-media" data-secao="media">
+  <h3>Testes para a média (z e t)</h3>
+  <p class="sub">Lista de Teste de Hipóteses · <span data-conta>0</span> questões, cada uma em três versões.</p>
+  <div class="pratica-lista"></div>
+</section>
+<section class="pratica" id="praticar-prop" data-secao="prop">
+  <h3>Testes para a proporção</h3>
+  <p class="sub">Lista de Teste de Hipóteses e Lista de Intervalo de Confiança (questão 10) · <span data-conta>0</span> questões, cada uma em três versões.</p>
+  <div class="pratica-lista"></div>
+</section>
+<section class="pratica" id="praticar-duas" data-secao="duas">
+  <h3>Duas médias</h3>
+  <p class="sub">Exemplos do slide · <span data-conta>0</span> questões, cada uma em três versões.</p>
+  <div class="pratica-lista"></div>
+</section>
+<section class="pratica" id="praticar-qui" data-secao="qui">
+  <h3>Qui-quadrado</h3>
+  <p class="sub">Exemplos do slide · <span data-conta>0</span> questões, cada uma em três versões.</p>
+  <div class="pratica-lista"></div>
+</section>
+</section>
+</main>
+<footer class="rodape">
+  <div class="topo"><div>Probabilidade e Estatística · UFMT, Sistemas de Informação, 2º semestre de 2026. Professor Fernando H. A. Moraes Neto. Site de estudo feito a partir dos slides e das listas dele.</div><a href="#topo">Voltar ao topo</a></div>
+  <div></div>
+  <p class="grande"><small>Avaliação Escrita II</small>2 de dezembro</p>
+  <div class="meta"><span><a href="index.html">Início</a> · <a href="index.html#bim1">1º bimestre</a> · <a href="index.html#bim2">2º bimestre</a></span><span>Progresso salvo neste navegador</span><span>Cuiabá, 2026</span></div>
+  <p class="creditos">Imagens: “Tabuleiros de Galton (antes e depois)”, Exhibit made by Estes Objethos Atelier, photo by Rodrigo Tetsuo Argenton, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Tabuleiros_de_Galton_(antes_e_depois).jpg">Wikimedia Commons</a>; “Portrait of Carl Friedrich Gauß (1777-1855)”, Christian Albrecht Jensen, public domain, <a href="https://commons.wikimedia.org/wiki/File:Carl_Friedrich_Gauss_1840_by_Jensen.jpg">Wikimedia Commons</a>; “William Sealy Gosset Chemist &amp; Statistician 1876 - 1937 Chief Brewer Student &#x27;t&#x27; test”, Spudgun67, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/w/index.php?curid=74827112">Wikimedia Commons</a>; “Geographical and Statistic table of the Dept. Hautes-Alpes BWB 763”, AnonymousUnknown author, CC BY 4.0, <a href="https://commons.wikimedia.org/w/index.php?curid=98694327">Wikimedia Commons</a>; “Gaming Die”, Pakistan (ancient region of Gandhara) or Afghanistan maker, public domain (CC0), <a href="https://www.metmuseum.org/art/collection/search/38716">The Metropolitan Museum of Art</a>; “St. James Gate Brewery, Dublin, Eire”, Jolaus, CC0, <a href="https://commons.wikimedia.org/w/index.php?curid=155881060">Wikimedia Commons</a>. Fonte Switzer (Indian Type Foundry, licença ITF FFL). Fórmulas com KaTeX (MIT).</p>
+</footer>
+<script src="assets/katex/katex.min.js"></script><script src="assets/katex/auto-render.min.js"></script><script src="js/tabelas.js"></script><script src="js/formulas.js"></script><script src="js/motor.js"></script><script src="js/tipos.js"></script><script src="data/a10.js"></script><script src="js/ui.js"></script><script src="js/site.js"></script>
+</body>
+</html>

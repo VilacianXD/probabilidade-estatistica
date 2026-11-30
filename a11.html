@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aulas 11 e 12 · ANOVA, correlação e regressão · Probabilidade e Estatística</title>
+<meta name="description" content="Comparar três ou mais médias de uma vez, medir a força de uma relação linear e ajustar a reta que prevê uma variável pela outra: ANOVA, Tukey, Pearson, mínimos quadrados, R² e o teste F da regressão.">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-aula="a11" id="topo">
+<a class="pula" href="#conteudo">Pular para o conteúdo</a>
+<header class="barra">
+  <a class="marca" href="index.html">Prob&amp;Est</a>
+  <nav aria-label="Bimestres"><a href="index.html#bim1">1º bimestre</a><a href="index.html#bim2" aria-current="page">2º bimestre</a></nav>
+  <a class="btn" href="#exercicios">Ir aos exercícios</a>
+</header>
+<div class="masthead"><div><img src="assets/img/tabela-estatistica-1830.jpg" alt="Folha impressa de 1830 com mapa e tabelas estatísticas de um departamento francês" class="deriva"></div><div class="bloco"></div><div><img src="assets/img/gauss.jpg" alt="Retrato de Carl Friedrich Gauss, que usou mínimos quadrados para prever a órbita de Ceres"></div><div class="curva-bloco" aria-hidden="true"><svg viewBox="0 0 200 100" preserveAspectRatio="none"><path d="M0 100 C 60 100 70 8 100 8 C 130 8 140 100 200 100 Z" fill="#e6dbc7"/></svg></div></div>
+<div class="titulo-aula">
+  <h1>ANOVA, correlação e regressão</h1>
+  <p class="meta">Aulas 11 e 12 · 11 de novembro de 2026</p>
+  <p class="standfirst">Comparar três ou mais médias de uma vez, medir a força de uma relação linear e ajustar a reta que prevê uma variável pela outra: ANOVA, Tukey, Pearson, mínimos quadrados, R² e o teste F da regressão.</p>
+</div>
+<main id="conteudo">
+<div class="aula">
+  <aside class="sumario" aria-label="Sumário da aula"><details><summary><h2>Nesta aula</h2></summary><ol>
+<li><a href="#anova">Análise de variância</a></li>
+<li><a href="#tukey">Teste de Tukey</a></li>
+<li><a href="#correlacao">Correlação de Pearson</a></li>
+<li><a href="#regressao">Regressão linear simples</a></li>
+<li><a href="#ajuste">Qualidade do ajuste e teste F</a></li>
+<li><a href="#exercicios">Exercícios</a></li>
+  </ol></details></aside>
+  <article class="texto">
+<section id="anova">
+<h2>Análise de variância</h2>
+<p>A ANOVA testa a igualdade das médias de três ou mais populações. No exemplo do slide, empregados de três fábricas (A, B e C) fazem um exame de qualidade; a <strong>variável resposta</strong> é a nota e o <strong>fator</strong> é a fábrica, com três <strong>níveis</strong> ou <strong>tratamentos</strong>.</p>
+<div class="formula">$$H_0:\mu_1=\mu_2=\dots=\mu_k \qquad H_1:\text{pelo menos uma média é diferente}$$</div>
+<p>Suposições: em cada população a resposta é normal, a variância é a mesma em todas, e as observações são independentes. O modelo é $y_{ij}=\mu+\tau_i+\epsilon_{ij}$, com $\tau_i$ o efeito do tratamento.</p>
+<div class="tab-rola" data-ui><table class="dados"><thead><tr><th>Fonte</th><th>SQ</th><th>GL</th><th>QM</th><th>F</th></tr></thead><tbody>
+<tr><th>Tratamentos</th><td>$SQ_{Trat}$</td><td>$k-1$</td><td>$SQ_{Trat}/(k-1)$</td><td>$QM_{Trat}/QM_{Res}$</td></tr>
+<tr><th>Resíduo</th><td>$SQ_{Res}$</td><td>$n-k$</td><td>$SQ_{Res}/(n-k)$</td><td></td></tr>
+<tr><th>Total</th><td>$SQ_{Total}$</td><td>$n-1$</td><td></td><td></td></tr></tbody></table></div>
+<p>Rejeita-se $H_0$ se $F_{calc}\gt F_{\alpha}(k-1;\,n-k)$. Lembre que $SQ_{Res}=SQ_{Total}-SQ_{Trat}$. Como não há tabela F entre os PDFs do professor, os exercícios trazem o valor tabelado no enunciado.</p>
+<div class="exemplo"><strong>Fábricas (slide)</strong>Médias 79, 74 e 66 com 6 empregados cada: $SQ_{Trat}=516$, $SQ_{Res}=430$. $F=\frac{516/2}{430/15}=\frac{258}{28{,}67}=9{,}0$. Com $F_{0{,}05}(2;15)=3{,}68$, rejeita-se $H_0$: as médias não são todas iguais.</div>
+<p class="praticar"><a class="btn" href="#praticar-anova">Praticar</a></p>
+</section>
+
+<section id="tukey">
+<h2>Teste de Tukey</h2>
+<p>Se a ANOVA rejeita $H_0$, quais médias diferem? O teste de Tukey compara as médias duas a duas usando a <strong>diferença mínima significativa</strong>:</p>
+<div class="formula">$$\Delta=q\sqrt{\frac{QM_{Res}}{r}} \qquad \text{rejeita } \mu_i=\mu_h \text{ se } |\bar y_i-\bar y_h|\gt \Delta$$<p>$q=q(k;\,n-k;\,\alpha)$ é tabelado e $r$ é o número de repetições por tratamento (experimento balanceado).</p></div>
+<div class="exemplo"><strong>Fábricas</strong>$q(3;15;0{,}05)=3{,}67$: $\Delta=3{,}67\sqrt{28{,}67/6}=8{,}02$. A−B: 5 (não difere); A−C: 13 (difere); B−C: 8 (não difere, por pouco).</div>
+<p class="praticar"><a class="btn" href="#praticar-anova">Praticar</a></p>
+</section>
+
+<section id="correlacao">
+<h2>Correlação de Pearson</h2>
+<p>Comece pelo <strong>diagrama de dispersão</strong>: ele mostra se há relação e se ela é aproximadamente linear. O coeficiente de Pearson mede a força dessa relação linear:</p>
+<div class="formula">$$r=\frac{\sum x_iy_i-\frac{\sum x_i\sum y_i}{n}}{\sqrt{\left(\sum x_i^2-\frac{(\sum x_i)^2}{n}\right)\left(\sum y_i^2-\frac{(\sum y_i)^2}{n}\right)}}$$<p>$-1\le r\le 1$. Perto de ±1, relação linear forte; perto de 0, fraca. O sinal dá o sentido.</p></div>
+<ul>
+<li>$r$ não muda com troca de escala nem com a troca de papéis entre X e Y.</li>
+<li><strong>Correlação não implica causalidade.</strong> Médias ou taxas inflam o r. Pode haver relação não linear com r perto de zero.</li>
+<li>Teste de $H_0:\rho=0$: $T=r\sqrt{\frac{n-2}{1-r^2}}$, com $n-2$ graus de liberdade; rejeita se $|T|\ge t_{(\alpha/2;\,n-2)}$.</li>
+</ul>
+<p><strong>Correlação ou regressão?</strong> Correlação quando só se quer saber se há associação e quão forte (nenhuma variável é "a resposta"). Regressão quando se quer uma equação para estimar ou prever uma variável a partir da outra.</p>
+<p class="praticar"><a class="btn" href="#praticar-regressao">Praticar</a></p>
+</section>
+
+<section id="regressao">
+<h2>Regressão linear simples</h2>
+<p>O modelo é $y=\beta_0+\beta_1x+\epsilon$, com $\epsilon$ o erro aleatório. A reta estimada $\hat y=b_0+b_1x$ sai do método de <strong>mínimos quadrados</strong>: a reta que minimiza a soma dos quadrados das distâncias verticais entre os pontos e a reta.</p>
+<div class="formula">$$b_1=\frac{n\sum x_iy_i-\sum x_i\sum y_i}{n\sum x_i^2-\left(\sum x_i\right)^2} \qquad b_0=\bar y-b_1\bar x$$</div>
+<div class="exemplo"><strong>Exercício 28 do slide</strong>Idade do veículo e custo mensal de manutenção (9 carros): $\hat y = 6{,}25 + 3{,}35x$. Cada ano a mais de idade acrescenta, em média, 3,35 dólares ao custo mensal. Para 10 anos: $6{,}25+33{,}5=39{,}75$.</div>
+<h3>Interpretação</h3>
+<ul>
+<li>$b_1$: mudança esperada em Y quando X aumenta uma unidade.</li>
+<li>$b_0$: resposta média em $x=0$, mas só tem interpretação prática se $x=0$ estiver dentro da faixa observada.</li>
+<li>Cuidado ao prever fora da faixa de X usada no ajuste (extrapolação): a relação pode mudar.</li>
+</ul>
+<p class="praticar"><a class="btn" href="#praticar-regressao">Praticar</a></p>
+</section>
+
+<section id="ajuste">
+<h2>Qualidade do ajuste e teste F</h2>
+<div class="formula">$$R^2=r^2=\frac{SQ_{Reg}}{SQ_{Total}} \qquad F=\frac{QM_{Reg}}{QM_{Res}}=\frac{SQ_{Reg}/1}{SQ_{Res}/(n-2)}$$<p>$R^2$ é a fração da variação de Y explicada pela regressão. O F testa $H_0:\beta_1=0$ (X não influencia Y): rejeita se $F\gt F_{\alpha}(1;\,n-2)$.</p></div>
+<div class="tab-rola" data-ui><table class="dados"><thead><tr><th>Fonte</th><th>SQ</th><th>GL</th><th>QM</th><th>F</th></tr></thead><tbody><tr><th>Regressão</th><td>$SQ_{Reg}$</td><td>1</td><td>$SQ_{Reg}/1$</td><td>$QM_{Reg}/QM_{Res}$</td></tr><tr><th>Resíduo</th><td>$SQ_{Res}$</td><td>$n-2$</td><td>$SQ_{Res}/(n-2)$</td><td></td></tr><tr><th>Total</th><td>$SQ_{Total}$</td><td>$n-1$</td><td></td><td></td></tr></tbody></table></div>
+<h3>Suposições e resíduos</h3>
+<p>Para usar o modelo: relação linear; erro com média zero; variância constante; erros não correlacionados; erro normal. O resíduo $e_i=y_i-\hat y_i$ é o "erro observado". Resíduos numa faixa horizontal em torno de zero: tudo bem. Em forma de funil: variância não constante. Em curva: falta um termo (não linearidade).</p>
+<p class="praticar"><a class="btn" href="#praticar-regressao">Praticar</a></p>
+</section>
+  </article>
+</div>
+<section class="exercicios" id="exercicios" aria-labelledby="ex-tit">
+  <div class="ex-faixa"><h2 id="ex-tit">Exercícios</h2>
+  <p>Escolha as fórmulas, ligue cada dado à sua variável e veja a conta montada com as suas escolhas. Só depois de marcar a alternativa você descobre se acertou. V1 é a questão da lista; V2 e V3 trocam os dados.</p></div>
+<section class="pratica" id="praticar-anova" data-secao="anova">
+  <h3>ANOVA e Tukey</h3>
+  <p class="sub">Exemplos e exercícios do slide · <span data-conta>0</span> questões, cada uma em três versões.</p>
+  <div class="pratica-lista"></div>
+</section>
+<section class="pratica" id="praticar-regressao" data-secao="regressao">
+  <h3>Correlação e regressão</h3>
+  <p class="sub">Lista de Regressão · <span data-conta>0</span> questões, cada uma em três versões.</p>
+  <div class="pratica-lista"></div>
+</section>
+</section>
+</main>
+<footer class="rodape">
+  <div class="topo"><div>Probabilidade e Estatística · UFMT, Sistemas de Informação, 2º semestre de 2026. Professor Fernando H. A. Moraes Neto. Site de estudo feito a partir dos slides e das listas dele.</div><a href="#topo">Voltar ao topo</a></div>
+  <div></div>
+  <p class="grande"><small>Avaliação Escrita II</small>2 de dezembro</p>
+  <div class="meta"><span><a href="index.html">Início</a> · <a href="index.html#bim1">1º bimestre</a> · <a href="index.html#bim2">2º bimestre</a></span><span>Progresso salvo neste navegador</span><span>Cuiabá, 2026</span></div>
+  <p class="creditos">Imagens: “Tabuleiros de Galton (antes e depois)”, Exhibit made by Estes Objethos Atelier, photo by Rodrigo Tetsuo Argenton, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Tabuleiros_de_Galton_(antes_e_depois).jpg">Wikimedia Commons</a>; “Portrait of Carl Friedrich Gauß (1777-1855)”, Christian Albrecht Jensen, public domain, <a href="https://commons.wikimedia.org/wiki/File:Carl_Friedrich_Gauss_1840_by_Jensen.jpg">Wikimedia Commons</a>; “William Sealy Gosset Chemist &amp; Statistician 1876 - 1937 Chief Brewer Student &#x27;t&#x27; test”, Spudgun67, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/w/index.php?curid=74827112">Wikimedia Commons</a>; “Geographical and Statistic table of the Dept. Hautes-Alpes BWB 763”, AnonymousUnknown author, CC BY 4.0, <a href="https://commons.wikimedia.org/w/index.php?curid=98694327">Wikimedia Commons</a>; “Gaming Die”, Pakistan (ancient region of Gandhara) or Afghanistan maker, public domain (CC0), <a href="https://www.metmuseum.org/art/collection/search/38716">The Metropolitan Museum of Art</a>; “St. James Gate Brewery, Dublin, Eire”, Jolaus, CC0, <a href="https://commons.wikimedia.org/w/index.php?curid=155881060">Wikimedia Commons</a>. Fonte Switzer (Indian Type Foundry, licença ITF FFL). Fórmulas com KaTeX (MIT).</p>
+</footer>
+<script src="assets/katex/katex.min.js"></script><script src="assets/katex/auto-render.min.js"></script><script src="js/tabelas.js"></script><script src="js/formulas.js"></script><script src="js/motor.js"></script><script src="js/tipos.js"></script><script src="data/a11.js"></script><script src="js/ui.js"></script><script src="js/site.js"></script>
+</body>
+</html>
