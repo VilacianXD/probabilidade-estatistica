@@ -16,6 +16,7 @@
   };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  const embaralha = a => { const r = a.slice(); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
   const reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // texto com $...$ vira KaTeX
   const rico = s => esc(String(s).replace(/\\\$/g, '\u0001').replace(/(R|US)\$/g, '$1\u0001')).replace(/\$([^$]+)\$/g, (m, t) => K(t.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'))).replace(/\u0001/g, '$');
@@ -116,7 +117,7 @@
     const txt = M.preencher(it.txt || '', P) + (spec.enun ? (it.txt ? ' ' : '') + spec.enun : '');
     if (txt.trim()) box.appendChild(el('p', 'conc-enun', rico(txt)));
     const lista = el('div', 'alts'); lista.setAttribute('role', 'group'); lista.setAttribute('aria-label', 'Alternativas');
-    const alts = spec.alts.map(a => Array.isArray(a) ? { t: a[0], ok: a[1], pq: a[2] } : a);
+    const alts = embaralha(spec.alts.map(a => Array.isArray(a) ? { t: a[0], ok: a[1], pq: a[2] } : a));
     const fb = el('div', 'fb'); fb.setAttribute('aria-live', 'polite');
     alts.forEach((a, i) => {
       const b = el('button', 'alt', `<span class="letra">${'ABCDEFG'[i]}</span><span class="atx">${rico(a.t)}</span>`); b.type = 'button';
@@ -261,11 +262,14 @@
       if (et.t === 'f') {
         const atual = S.esc[i] && S.esc[i].parcial ? S.esc[i] : null;
         const grade = el('div', 'formulas');
-        et.ops.forEach(op => {
+        S.ord = S.ord || {};
+        if (!S.ord[i]) S.ord[i] = embaralha(et.ops); // nova ordem a cada vez que a questão é montada
+        S.ord[i].forEach(op => {
           const fo = F[op];
           const sel = atual && atual.op === op;
           const card = el('div', 'fcard' + (sel ? ' sel' : ''));
-          const b = el('button', 'fbtn', `<span class="fnome">${esc(fo.nome)}</span><span class="ftex">${K(fo.tex, false)}</span>`); b.type = 'button';
+          const b = el('button', 'fbtn', `<span class="ftex">${K(fo.tex, false)}</span>`); b.type = 'button';
+          b.dataset.op = op; // o nome da fórmula não aparece (sem dica); fica só no painel (i) e na correção
           b.setAttribute('aria-pressed', !!sel);
           b.onclick = () => { S.esc[i] = { parcial: true, op, map: {} }; S.esc.length = i + 1; render(); };
           card.appendChild(b);
@@ -318,7 +322,7 @@
         if (!lista.includes(S.meu) && S.meu && !/—/.test(S.meu)) { // o resultado do aluno sempre aparece entre as alternativas
           const tira = lista.filter(x => x !== certo.final); lista.splice(lista.indexOf(tira[tira.length - 1]), 1, S.meu); lista = M.ordenar(lista);
         }
-        S.alts = lista; S.certo = certo;
+        S.alts = embaralha(lista); S.certo = certo;
       }
       wrap.appendChild(el('h5', 'ws-tit', 'Escolha a alternativa'));
       const g = el('div', 'alts'); g.setAttribute('role', 'group'); g.setAttribute('aria-label', 'Alternativas');
@@ -346,7 +350,7 @@
       box.appendChild(res);
       if (it.nota) box.appendChild(el('p', 'nota', rico(M.preencher(it.nota, P))));
       const b = el('button', 'btn-sec', 'Fazer de novo'); b.type = 'button';
-      b.onclick = () => { S.esc = []; S.fase = 'montando'; S.alts = null; S.anim = false; S.escolhida = null; selecionado = null; render(); };
+      b.onclick = () => { S.esc = []; S.ord = {}; S.fase = 'montando'; S.alts = null; S.anim = false; S.escolhida = null; selecionado = null; render(); };
       box.appendChild(b);
       return box;
     }
@@ -415,6 +419,32 @@
     return wrap;
   }
 
+  /* ---------- painel (i): todas as fórmulas, com nome ---------- */
+  let painel = null;
+  function abrirPainel(origem) {
+    if (!painel) {
+      painel = el('dialog', 'painel');
+      painel.setAttribute('aria-labelledby', 'painel-tit');
+      let h = '<div class="painel-cab"><h3 id="painel-tit">Fórmulas da matéria</h3><button type="button" class="painel-x" aria-label="Fechar">×</button></div>' +
+        '<input type="search" class="painel-busca" placeholder="Buscar pelo nome (ex.: variância)" aria-label="Buscar fórmula pelo nome"><div class="painel-corpo">';
+      (window.REFERENCIA || []).forEach(g => {
+        h += `<section class="painel-g"><h4>${esc(g.aula)}</h4>` + g.f.map(([nome, t]) => `<div class="painel-f"><span class="painel-n">${esc(nome)}</span><span class="painel-t">${K(t)}</span></div>`).join('') + '</section>';
+      });
+      painel.innerHTML = h + '</div>';
+      document.body.appendChild(painel);
+      painel.querySelector('.painel-x').onclick = () => painel.close();
+      painel.addEventListener('click', e => { if (e.target === painel) painel.close(); }); // clique fora
+      const busca = painel.querySelector('.painel-busca');
+      busca.addEventListener('input', () => {
+        const q = busca.value.trim().toLowerCase();
+        painel.querySelectorAll('.painel-f').forEach(f => { f.hidden = !!q && !f.querySelector('.painel-n').textContent.toLowerCase().includes(q); });
+        painel.querySelectorAll('.painel-g').forEach(g => { g.hidden = ![...g.querySelectorAll('.painel-f')].some(f => !f.hidden); });
+      });
+    }
+    painel._origem = origem;
+    painel.showModal();
+  }
+
   /* ---------- montagem na página ---------- */
   function montar() {
     const aula = document.body.dataset.aula;
@@ -423,6 +453,9 @@
       const qs = M.QS.filter(q => q.aula === aula && q.secao === sec.dataset.secao);
       qs.forEach(q => { try { alvo.appendChild(cartao(q)); } catch (e) { console.error('Questão ' + q.id, e); } });
       const n = sec.querySelector('[data-conta]'); if (n) n.textContent = qs.length;
+      const ib = el('button', 'info-btn', '<span class="info-i" aria-hidden="true">i</span><span>Consultar fórmulas</span>'); ib.type = 'button';
+      ib.setAttribute('aria-label', 'Consultar todas as fórmulas, com nome'); ib.onclick = () => abrirPainel(ib);
+      const sub = sec.querySelector('.sub'); if (sub) sub.after(ib); else sec.prepend(ib);
     });
   }
   window.PE_MONTAR = montar;

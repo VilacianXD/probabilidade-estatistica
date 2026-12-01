@@ -31,7 +31,7 @@
     itens: [
       { rot: 'P(X = s)', txt: 'Na distribuição, qual é $P(X = {s})$?', tipo: 'cadeia', prob: true, py: 'a/o', tol: 1e-4, etapas: [['f', 'Aplique a definição clássica', ['classica', 'complemento'], 'classica', { a: 'a', o: 'o' }, 'P', 'P']], fim: { k: 'P', fmt: 'p4' } },
       C('forma', '', [
-        ['Sobre a distribuição da soma de dois dados:', [['X vai de 2 a 12; P(X = 7) = 6/36 é a maior; a distribuição é simétrica em torno de 7.', true, 'Há 6 pares com soma 7; as probabilidades crescem até 7 e depois caem.'], ['Todos os valores de 2 a 12 têm probabilidade 1/11.', false, 'Os pares não se distribuem igualmente.'], ['X vai de 1 a 12.', false, 'A menor soma é 2.'], ['P(X = 12) = 2/36.', false, 'Só (6, 6): 1/36.']]],
+        ['Sobre a distribuição da soma de dois dados:', [['X vai de 2 a 12; P(X = 7) = 6/36 é a maior; a distribuição é simétrica em torno de 7.', true, 'Há 6 pares com soma 7; as probabilidades crescem até 7 e depois caem.'], ['Todos os valores de 2 a 12 têm probabilidade 1/11, pois são onze resultados possíveis.', false, 'Os pares não se distribuem igualmente.'], ['X vai de 1 a 12, e P(X = 7) = 6/36 é a maior.', false, 'A menor soma é 2.'], ['P(X = 12) = 2/36, e a distribuição é simétrica em torno de 7.', false, 'Só (6, 6): 1/36.']]],
         ['P(X = 2) e P(X = 12) valem:', [['1/36 cada.', true, 'Só (1,1) e só (6,6).'], ['2/36 cada.', false, 'Há um par só para cada.'], ['1/11 cada.', false, 'Não são equiprováveis.'], ['0.', false, 'São possíveis.']]],
         ['A soma das probabilidades de X = 2 até X = 12 é:', [['1', true, 'Toda distribuição de probabilidade soma 1.'], ['36', false, 'Isso é o número de pares.'], ['11', false, 'Número de valores.'], ['6/36', false, 'Isso é P(X = 7).']]],
       ]),
